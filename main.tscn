@@ -1,6 +1,5 @@
-[gd_scene load_steps=15 format=3 uid="uid://csqhi0lhlsxwy"]
+[gd_scene load_steps=14 format=3 uid="uid://csqhi0lhlsxwy"]
 
-[ext_resource type="PackedScene" uid="uid://dnd2cg85cv8j0" path="res://block.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://ctdkdunrng11" path="res://PNG/Orange/texture_10.png" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://b0j0uaero6ici" path="res://ui.gd" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://c2chixhniltbb" path="res://Vector/Extra/input_square.svg" id="4_1bvp3"]
@@ -41,19 +40,20 @@ albedo_texture = ExtResource("2_h2yge")
 
 [node name="Node3D" type="Node3D"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="env" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="env"]
 environment = SubResource("Environment_0xm2m")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="env"]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 directional_shadow_pancake_size = 0.0
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="env"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5732534)
 fov = 90.0
-
-[node name="block" parent="." instance=ExtResource("1_ig7tw")]
+size = 1.575
 
 [node name="map" type="Node3D" parent="."]
 
@@ -151,7 +151,7 @@ flip_v = true
 region_enabled = true
 region_rect = Rect2(384, 0, 448, 640)
 
-[node name="cub" type="TextureButton" parent="ui"]
+[node name="cube" type="TextureButton" parent="ui"]
 layout_mode = 0
 offset_left = 16.0
 offset_top = 29.0
@@ -160,7 +160,7 @@ offset_bottom = 93.0
 texture_normal = ExtResource("5_7mycd")
 texture_pressed = ExtResource("6_272bh")
 
-[node name="Label" type="Label" parent="ui/cub"]
+[node name="Label" type="Label" parent="ui/cube"]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 17.0
@@ -184,3 +184,6 @@ offset_top = 17.0
 offset_right = 54.0
 offset_bottom = 40.0
 text = "circle"
+
+[connection signal="button_down" from="ui/cube" to="ui" method="_on_cube_button_down"]
+[connection signal="button_down" from="ui/circle" to="ui" method="_on_circle_button_down"]

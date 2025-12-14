@@ -15,8 +15,6 @@ func _physics_process(delta: float) -> void:
 		position.z
 		)
 		linear_velocity = Vector3.ZERO
-	
-	print(position)
 
 func _on_mouse_entered() -> void:
 	is_mouse_entered = true
