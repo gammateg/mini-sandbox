@@ -1,0 +1,186 @@
+[gd_scene load_steps=15 format=3 uid="uid://csqhi0lhlsxwy"]
+
+[ext_resource type="PackedScene" uid="uid://dnd2cg85cv8j0" path="res://block.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://ctdkdunrng11" path="res://PNG/Orange/texture_10.png" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://b0j0uaero6ici" path="res://ui.gd" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://c2chixhniltbb" path="res://Vector/Extra/input_square.svg" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://7g7kg6qb6po4" path="res://Vector/Blue/button_round_depth_gradient.svg" id="5_7mycd"]
+[ext_resource type="Texture2D" uid="uid://d0i2de46vtpoj" path="res://Vector/Blue/button_round_gradient.svg" id="6_272bh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_texture = ExtResource("2_h2yge")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_texture = ExtResource("2_h2yge")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+albedo_texture = ExtResource("2_h2yge")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_texture = ExtResource("2_h2yge")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
+albedo_texture = ExtResource("2_h2yge")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+directional_shadow_pancake_size = 0.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5732534)
+fov = 90.0
+
+[node name="block" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="map" type="Node3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.441, -0.355)
+material_override = SubResource("StandardMaterial3D_1bvp3")
+use_collision = true
+size = Vector3(2.262, 0.059, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.035, -0.061, 0.065)
+material_override = SubResource("StandardMaterial3D_lquwl")
+use_collision = true
+size = Vector3(0.052, 2.004, 1.84)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.055, -0.061, 0.065)
+material_override = SubResource("StandardMaterial3D_7mycd")
+use_collision = true
+size = Vector3(0.052, 2.004, 1.84)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2261895, -0.061, -0.8545)
+material_override = SubResource("StandardMaterial3D_272bh")
+use_collision = true
+size = Vector3(2.614, 2.004, 0.061)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.749, -0.355)
+material_override = SubResource("StandardMaterial3D_5vw27")
+use_collision = true
+size = Vector3(2.262, 0.059, 1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.623335, 0.61118877, 0)
+omni_range = 1.64
+omni_attenuation = 1.375
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="map"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.619396, 0.61118877, 0)
+omni_range = 1.64
+omni_attenuation = 1.375
+
+[node name="ui" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 962.0
+offset_top = 276.0
+offset_right = 1204.0
+offset_bottom = 449.0
+script = ExtResource("3_7mycd")
+
+[node name="InputSquare" type="Sprite2D" parent="ui"]
+position = Vector2(33, 48)
+scale = Vector2(0.096, 0.142)
+texture = ExtResource("4_1bvp3")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 640)
+
+[node name="InputSquare2" type="Sprite2D" parent="ui"]
+position = Vector2(139.72003, 48.000004)
+scale = Vector2(0.096, 0.142)
+texture = ExtResource("4_1bvp3")
+region_enabled = true
+region_rect = Rect2(640, 0, 640, 640)
+
+[node name="InputSquare3" type="Sprite2D" parent="ui"]
+position = Vector2(78.532, 48)
+scale = Vector2(0.251125, 0.142)
+texture = ExtResource("4_1bvp3")
+region_enabled = true
+region_rect = Rect2(384, 0, 448, 640)
+
+[node name="InputSquare4" type="Sprite2D" parent="ui"]
+position = Vector2(33, 75.73)
+scale = Vector2(0.096, 0.142)
+texture = ExtResource("4_1bvp3")
+flip_v = true
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 640)
+
+[node name="InputSquare5" type="Sprite2D" parent="ui"]
+position = Vector2(139.72, 75.73)
+scale = Vector2(0.096, 0.142)
+texture = ExtResource("4_1bvp3")
+flip_v = true
+region_enabled = true
+region_rect = Rect2(640, 0, 640, 640)
+
+[node name="InputSquare6" type="Sprite2D" parent="ui"]
+position = Vector2(78.252, 75.73)
+scale = Vector2(0.251125, 0.142)
+texture = ExtResource("4_1bvp3")
+flip_v = true
+region_enabled = true
+region_rect = Rect2(384, 0, 448, 640)
+
+[node name="cub" type="TextureButton" parent="ui"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 29.0
+offset_right = 80.0
+offset_bottom = 93.0
+texture_normal = ExtResource("5_7mycd")
+texture_pressed = ExtResource("6_272bh")
+
+[node name="Label" type="Label" parent="ui/cub"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 17.0
+offset_right = 52.0
+offset_bottom = 40.0
+text = "cube"
+
+[node name="circle" type="TextureButton" parent="ui"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 29.0
+offset_right = 156.0
+offset_bottom = 93.0
+texture_normal = ExtResource("5_7mycd")
+texture_pressed = ExtResource("6_272bh")
+
+[node name="Label2" type="Label" parent="ui/circle"]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 17.0
+offset_right = 54.0
+offset_bottom = 40.0
+text = "circle"
